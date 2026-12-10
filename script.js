@@ -1056,7 +1056,10 @@
         "The Hand-Gesture Virtual Mouse was my final-year project: a webcam tool that moves the pointer and clicks from hand gestures, with its own control panel. I wrote the full documentation and defended the working demo to my examiners. It passed.",
     },
     {
-      keys: ["tech stack", "stack", "technologies", "technology", "tools", "languages", "frameworks", "what do you use"],
+      keys: [
+        "tech stack", "stack", "technologies", "technology", "tools", "languages", "frameworks", "what do you use",
+        "python", "javascript", "rust", "php", "dart", "sql", "react", "node", "django", "database", "databases", "postgres", "postgresql", "supabase", "docker", "cloudflare", "vercel",
+      ],
       a:
         "Python and JavaScript are the daily tools, with Rust, PHP, Dart and SQL when a project needs them. Web: React, Node.js, Django and REST APIs. Automation: Playwright, Selenium, CDP, Tasker, AutoInput and OCR flows. Systems: AT-SPI2, D-Bus, XTEST, Linux. Infrastructure: PostgreSQL, Neon, Supabase, Cloudflare, Render, Vercel and Docker.",
     },
@@ -1125,25 +1128,89 @@
       a:
         "Hello. I'm Acotec. Ask me about a project, the stack, education, or how to get in touch.",
     },
+    {
+      keys: [
+        "summary",
+        "overview",
+        "who is akolade",
+        "about akolade",
+        "about him",
+        "tell me about him",
+        "introduce",
+        "introduction",
+        "background",
+        "what does he do",
+        "what do you do",
+      ],
+      a:
+        "Akolade Rokeeb Afolabi is a software developer and automation engineer in Nigeria. He builds browser automation, network infrastructure and web products, then keeps them online. His main proof: a MITM proxy with TLS interception and HTTP/2 fingerprinting that cut measured bandwidth by about 90% in a live deployment, and NairaEarn, a live rewards platform with a strict wallet ledger. He also does Linux accessibility work with AT-SPI2, D-Bus and XTEST.",
+    },
+    {
+      keys: [
+        "help",
+        "what can you do",
+        "what can i ask",
+        "how does this work",
+        "options",
+        "topics",
+        "commands",
+        "what do you know",
+      ],
+      a:
+        "I answer from Akolade's CV only. Ask about the proxy project, NairaEarn, the DirectShell Linux port, Social-poster, Slipr, the gesture mouse, his tech stack, education, work experience, strengths, location, rates or how to hire him.\n\nI'm a scripted demo, not a live model, so I say when I don't know.",
+    },
+    {
+      keys: [
+        "rate",
+        "cost",
+        "price",
+        "charge",
+        "budget",
+        "how much",
+        "salary",
+        "quote",
+        "fee",
+      ],
+      a:
+        "His rates are not listed on this page. The direct route is akoladerokeeb77@gmail.com. Send the scope and timeline, and he can quote.",
+    },
   ];
 
   const CHAT_FALLBACK =
-    "I don't have an entry for that. Try: 'proxy project', 'NairaEarn', 'Linux port', 'tech stack', 'education' or 'how can I hire him'.\n\nI only answer from the CV, so I'd rather say I don't know than invent something.";
+    "I don't have an entry for that. I only answer from the CV, so I'd rather say I don't know than invent something.\n\nTry: 'proxy project', 'NairaEarn', 'Linux port', 'tech stack', 'education', 'rates' or 'how can I hire him'.";
+
+  function normalizeChat(text) {
+    return String(text || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function scoreKey(text, rawKey) {
+    const key = normalizeChat(rawKey);
+    if (!key) return 0;
+    const spaced = " " + text + " ";
+    if (key.indexOf(" ") !== -1) {
+      return spaced.indexOf(" " + key + " ") !== -1 ? 2 + key.split(" ").length : 0;
+    }
+    const safe = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp("(^| )" + safe + "(s|es)?($| )").test(spaced) ? 1 : 0;
+  }
 
   function answerFor(question) {
-    const text = " " + question.toLowerCase().replace(/\s+/g, " ") + " ";
+    const text = normalizeChat(question);
+    if (!text) return CHAT_FALLBACK;
+
     let best = null;
     let bestScore = 0;
 
     CHAT_KB.forEach((entry) => {
       let score = 0;
       entry.keys.forEach((key) => {
-        if (key.indexOf(" ") !== -1 || key.indexOf("-") !== -1) {
-          if (text.indexOf(key) !== -1) score += 3;
-        } else {
-          const safe = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          if (new RegExp("\\b" + safe + "\\b", "i").test(text)) score += 1;
-        }
+        score += scoreKey(text, key);
       });
       if (score > bestScore) {
         bestScore = score;

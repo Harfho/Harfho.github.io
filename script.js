@@ -1110,7 +1110,7 @@
     {
       keys: ["contact", "hire", "hiring", "email", "reach", "available", "availability", "freelance", "job", "linkedin", "twitter", "tiktok", "social", "socials"],
       a:
-        "The direct route is akoladerokeeb77@gmail.com. You can also send a message on LinkedIn (linkedin.com/harfho), X (x.com/harfho) or TikTok (tiktok.com/@acotec77). He's open to remote software, automation and systems work, based in Nigeria (WAT). There's a résumé download on this page too.\n\nI can't book anything for him. Email is the real inbox.",
+        "The direct route is akoladerokeeb77@gmail.com. You can also send a message on LinkedIn (linkedin.com/in/harfho), X (x.com/harfho) or TikTok (tiktok.com/@acotec77). He's open to remote software, automation and systems work, based in Nigeria (WAT). There's a résumé download on this page too.\n\nI can't book anything for him. Email is the real inbox.",
     },
     {
       keys: ["where", "based", "location", "nigeria", "timezone", "time zone", "lagos", "remote"],

@@ -130,6 +130,7 @@ Upload the folder to any static host — Netlify Drop, Vercel, Cloudflare Pages 
 ## Editing notes
 
 - Theme colours and fonts live in `:root` at the top of `styles.css`.
+- Light theme is the default. The header button saves `theme=dark` in `localStorage` and sets `data-theme="dark"` on `<html>`. Dark styles are one block at the end of `styles.css`; `.demo-frame`, `.work-art` and `.case-hero` keep their light look on purpose.
 - Keep CV facts accurate. The site intentionally states that NairaEarn’s formal security review is still pending.
 - Acotec is a scripted demo, not a live model. Keep the “Scripted demo” labels in the floating chat honest.
 - The work grid is rendered by JavaScript from `projects.js`, so keep JavaScript enabled while previewing.

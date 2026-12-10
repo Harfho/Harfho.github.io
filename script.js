@@ -28,6 +28,40 @@
   }
 
   /* ------------------------------------------------------------
+     Theme: light is the default, dark is saved per browser
+     ------------------------------------------------------------ */
+  const themeToggle = $("#themeToggle");
+  const themeMeta = $("#themeColor");
+  const THEME_COLORS = { light: "#ffffff", dark: "#0d0e11" };
+
+  function applyTheme(mode) {
+    const dark = mode === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    if (themeMeta) themeMeta.setAttribute("content", THEME_COLORS[dark ? "dark" : "light"]);
+    if (!themeToggle) return;
+    const label = dark ? "Switch to light theme" : "Switch to dark theme";
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.setAttribute("title", label);
+  }
+
+  let savedTheme = "light";
+  try {
+    savedTheme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  } catch (e) {}
+  applyTheme(savedTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+    });
+  }
+
+  /* ------------------------------------------------------------
      Projects: rendered from projects.js
      ------------------------------------------------------------ */
   const PROJECTS = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
@@ -1074,9 +1108,9 @@
         "Four roles on the CV:\n• Independent Automation Developer, Apr 2022 – present\n• Software Development Contractor (DirectShell Linux port, Germany remote), Aug – Sep 2026\n• Software Development Team Member, Oduduwa University, Mar 2022 – Dec 2023\n• Computer Hardware & Systems Technician, Ambassador Iwo, Mar 2017 – Nov 2019\n\nNine years from hardware repair to production automation.",
     },
     {
-      keys: ["contact", "hire", "hiring", "email", "reach", "available", "availability", "freelance", "job"],
+      keys: ["contact", "hire", "hiring", "email", "reach", "available", "availability", "freelance", "job", "linkedin", "twitter", "tiktok", "social", "socials"],
       a:
-        "The direct route is akoladerokeeb77@gmail.com. He's open to remote software, automation and systems work, based in Nigeria (WAT). There's a résumé download on this page too.\n\nI can't book anything for him. Email is the real inbox.",
+        "The direct route is akoladerokeeb77@gmail.com. You can also send a message on LinkedIn (linkedin.com/harfho), X (x.com/harfho) or TikTok (tiktok.com/@acotec77). He's open to remote software, automation and systems work, based in Nigeria (WAT). There's a résumé download on this page too.\n\nI can't book anything for him. Email is the real inbox.",
     },
     {
       keys: ["where", "based", "location", "nigeria", "timezone", "time zone", "lagos", "remote"],

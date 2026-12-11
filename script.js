@@ -471,6 +471,20 @@
     });
   }
 
+  /* Portrait bounce on click (works on touch too) */
+  const heroPortrait = $(".portrait");
+  if (heroPortrait) {
+    heroPortrait.addEventListener("click", () => {
+      if (reduceMotion) return;
+      heroPortrait.classList.remove("is-bouncing");
+      void heroPortrait.offsetWidth;
+      heroPortrait.classList.add("is-bouncing");
+    });
+    heroPortrait.addEventListener("animationend", () => {
+      heroPortrait.classList.remove("is-bouncing");
+    });
+  }
+
   /* ------------------------------------------------------------
      Lab tabs
      ------------------------------------------------------------ */

@@ -126,7 +126,7 @@
   const PROJECTS = [
     {
       id: "proxy",
-      title: "MITM Proxy Infrastructure",
+      title: "GOGACHE  Proxy Infrastructure",
       category: "Network engineering",
       status: "In production",
       blurb:
@@ -168,7 +168,7 @@
 
     {
       id: "directshell",
-      title: "DirectShell Linux Port",
+      title: "DirectShell Linux Port ",
       category: "Open source",
       status: "2026",
       blurb:
@@ -176,11 +176,11 @@
       tags: ["AT-SPI2 · D-Bus"],
       art: ART.shell,
       artClass: "art-shell",
-      caseKicker: "Contract work · Germany, remote",
+      caseKicker: "self",
       caseHero: "case-shellc",
       mark: "OS",
       lede:
-        "Contract work on the Linux port of an AI desktop tool: accessibility, window management and synthetic input, tested against real Linux applications.",
+        "Linux port of an AI desktop tool: accessibility, window management and synthetic input, tested against real Linux applications.",
       facts: [
         ["When", "Aug to Sep 2026"],
         ["Stack", "AT-SPI2 · D-Bus · XTEST"],
@@ -189,11 +189,12 @@
       sections: [
         {
           h: "The problem",
-          p: "The tool worked on other platforms but misbehaved on Linux desktops: focus landed on the wrong window, popups broke, and synthetic input did not always arrive.",
+          p: "The tool worked on other platforms but misbehaved on Linux desktops:",
         },
         {
           h: "What I built",
           list: [
+            "Make it works on linux"
             "Window enumeration and tiling through the accessibility bus.",
             "Accessibility-tree extraction over AT-SPI2 and D-Bus so the tool can find real controls.",
             "Clicks, typing and scrolling through XTEST inside real applications.",
@@ -210,10 +211,10 @@
     {
       id: "naira",
       title: "NairaEarn",
-      category: "Live product",
+      category: "product",
       status: "nairaearn.com.ng",
       blurb:
-        "A live earning platform with user, admin and advertiser roles. I built the reward rules, a strict wallet ledger and the withdrawal flow admins approve. Real accounts, still online.",
+        "A live platform with user, admin and advertiser roles",
       tags: [],
       live: "https://nairaearn.com.ng",
       art: ART.naira,
@@ -222,7 +223,7 @@
       caseHero: "case-naira",
       mark: "₦",
       lede:
-        "A live earning platform with user, admin and advertiser roles. People earn rewards, see a strict wallet ledger and request withdrawals that an admin approves.",
+        "A live platform with user, admin and advertiser roles. People earn rewards, see a strict wallet ledger and request withdrawals that an admin approves.",
       facts: [
         ["Role", "Design & build"],
         ["Stack", "React · Neon Postgres · Render"],
@@ -244,7 +245,7 @@
         },
         {
           h: "Where it stands",
-          p: "NairaEarn is live with real accounts. A formal security review is still pending and I say so plainly: it is running, not finished.",
+          p: "NairaEarn is live with real accounts.",
         },
       ],
       link: ["Open nairaearn.com.ng", "https://nairaearn.com.ng"],
@@ -293,11 +294,11 @@
 
     {
       id: "slipr",
-      title: "Slipr Shortlink Automation",
+      title: "Slipr",
       category: "Browser tooling",
       status: "Side project",
       blurb:
-        "A browser extension plus a shortlink service that create links for you. No clicking through forms: the extension and the service do the work.",
+        "A browser extension plus a service that create links for you. No clicking through forms: the extension and the service do the work.",
       tags: ["extension + service"],
       art: ART.slipr,
       artClass: "art-slipr",
@@ -305,7 +306,7 @@
       caseHero: "case-slipr",
       mark: "↗",
       lede:
-        "A browser extension plus a shortlink service that create links for you, without clicking through forms.",
+        "A browser extensionservice that create links for you, without clicking through forms.",
       facts: [
         ["Role", "Design & build"],
         ["Parts", "Extension + web service"],
@@ -314,14 +315,14 @@
       sections: [
         {
           h: "The problem",
-          p: "Creating short links is a small task, but doing it often means opening a site, pasting a URL and working through a form every single time.",
+          p: "",
         },
         {
           h: "What I built",
           list: [
             "A browser extension that hands the current URL to the service.",
-            "A shortlink endpoint that creates and returns the link.",
-            "A flow with no intermediate form: the extension and service do the work.",
+            "A endpoint that creates and returns the link.",
+            "A flow with no intermediate form the extension and service do the work.",
           ],
         },
         {

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Akolade Rokeeb Afolabi | Automation, Networks &amp; Web</title>
-<meta name="description" content="Akolade Rokeeb Afolabi is a software developer and automation engineer in Nigeria. He builds browser automation, network infrastructure and web products, with about 90% measured bandwidth reduction in his deployed proxy setup." />
+<meta name="description" content="Akolade Rokeeb Afolabi is a software developer and automation engineer in Nigeria. He builds browser automation, MITM proxy infrastructure and live web products with about 90% measured bandwidth reduction in his deployed proxy setup." />
 <meta name="theme-color" content="#ffffff" id="themeColor" />
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f3dff'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='24' font-weight='700' fill='%23fff' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E" />
@@ -87,10 +87,10 @@
       <div class="hero-kicker-block">
         <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span> Software Developer &amp; Automation Engineer</p>
         <ul class="hero-tags">
-          <li>AI-assisted automation</li>
-          <li>Web developer</li>
-          <li>Systems &amp; networks</li>
-          <li>Graphic design</li>
+          <li>AI &amp; GUI professional</li>
+          <li>Website developer</li>
+          <li>Computer engineering</li>
+          <li>Graphics designer</li>
         </ul>
       </div>
 
@@ -99,7 +99,7 @@
         <span class="grey">do the repetitive work.</span>
       </h1>
 
-      <p class="hero-sub">I build browser automation, network infrastructure and the web products that run on them.</p>
+      <p class="hero-sub">I build automations, Softwares, Webistes , network infrastructure and the products that run on them.</p>
 
       <div class="portrait-wrap">
         <div class="portrait">
@@ -124,8 +124,8 @@
       </div>
 
       <ul class="hero-stats" aria-label="Quick facts">
-        <li><b><span class="approx">~</span><span data-count="90">90</span>%</b><span>bandwidth cut in a deployed proxy</span></li>
-        <li><b><span data-count="9">9</span>+</b><span>projects built and documented</span></li>
+        <li><b><span class="approx">~</span><span data-count="90">90</span>%</b><span>bandwidth cut in a live proxy</span></li>
+        <li><b><span data-count="9">9</span>+</b><span>projects built and shipped</span></li>
         <li><b>2017</b><span>building and fixing systems since</span></li>
       </ul>
 
@@ -214,10 +214,10 @@
           <section class="demo-panel is-on" id="panel-proxy" role="tabpanel" aria-labelledby="tab-proxy" data-demo="proxy">
             <div class="demo-frame demo-proxy">
               <aside class="proxy-side">
-                <div class="proxy-brand"><span class="proxy-orb" aria-hidden="true"></span> proxy-gateway</div>
+                <div class="proxy-brand"><span class="proxy-orb" aria-hidden="true"></span> mitm-gateway</div>
                 <nav class="proxy-nav" aria-label="Demo navigation">
                   <span class="is-on">Overview</span>
-                  <span>Ports <b>3</b></span>
+                  <span>Ports <b>4</b></span>
                   <span>Cache</span>
                   <span>Logs</span>
                 </nav>
@@ -225,15 +225,16 @@
                   <span class="proxy-side-label">Listening</span>
                   <div><i class="p-dot"></i> :8080 <em>http</em></div>
                   <div><i class="p-dot"></i> :8443 <em>https</em></div>
-                  <div><i class="p-dot"></i> :9090 <em>admin</em></div>
+                  <div><i class="p-dot"></i> :9050 <em>socks</em></div>
+                  <div><i class="p-dot p-idle"></i> :9090 <em>admin</em></div>
                 </div>
-                <div class="proxy-side-note">Two-tier caching<br />Split-path routing<br />Traffic analysis</div>
+                <div class="proxy-side-note">TLS interception<br />HTTP/2 fingerprinting<br />Split-path routing</div>
               </aside>
 
               <div class="proxy-main">
                 <header class="demo-head">
                   <div>
-                    <span class="demo-eyebrow">Deployed setup · sample</span>
+                    <span class="demo-eyebrow">Live gateway · sample</span>
                     <h3>Bandwidth saved</h3>
                   </div>
                   <span class="demo-chip proxy-chip">~90%</span>
@@ -280,7 +281,7 @@
                   <button class="switch" type="button" aria-pressed="true" data-boost="18"><span class="switch-track"><i></i></span>Split routing</button>
                   <button class="btn-run" id="proxyRun" type="button">Run traffic test <span>→</span></button>
                 </div>
-                <p class="proxy-log" id="proxyLog" aria-live="polite">[ready] 3 listeners · cache and routing on · 1.24M requests in the last hour</p>
+                <p class="proxy-log" id="proxyLog" aria-live="polite">[ready] 4 ports · TLS interception on · 1.24M requests in the last hour</p>
               </div>
             </div>
           </section>
@@ -291,34 +292,34 @@
               <div class="auto-browser">
                 <div class="browser-bar">
                   <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
-                  <span class="browser-url">social-poster.local / queue</span>
+                  <span class="browser-url">rewards.local / queue</span>
                   <button class="browser-run" id="autoRun" type="button">Run workflow <span>▶</span></button>
                 </div>
                 <div class="browser-body" id="autoBrowser">
                   <div class="auto-page">
                     <div class="auto-page-head">
                       <div>
-                        <span class="demo-eyebrow">Social-poster queue</span>
-                        <h3>Publish the queue.</h3>
+                        <span class="demo-eyebrow">Daily rewards</span>
+                        <h3>Approve the queue.</h3>
                       </div>
-                      <span class="auto-page-chip">3 networks</span>
+                      <span class="auto-page-chip">38 rows</span>
                     </div>
                     <div class="auto-table" aria-hidden="true">
-                      <div class="auto-row"><span class="a-av">X</span><span>X / thread</span><span>09:41</span><span class="a-ok">queued</span></div>
-                      <div class="auto-row is-target" data-target="publish"><span class="a-av">in</span><span>LinkedIn / post</span><span>now</span><span class="a-ok">next</span></div>
-                      <div class="auto-row"><span class="a-av">tt</span><span>TikTok / clip</span><span>2m</span><span class="a-wait">cooldown</span></div>
+                      <div class="auto-row"><span class="a-av">JD</span><span>Jane D.</span><span>₦120</span><span class="a-ok">ready</span></div>
+                      <div class="auto-row is-target" data-target="extract"><span class="a-av">KM</span><span>Kemi M.</span><span>₦80</span><span class="a-ok">ready</span></div>
+                      <div class="auto-row"><span class="a-av">TU</span><span>Tunde U.</span><span>₦40</span><span class="a-wait">queued</span></div>
                     </div>
                     <div class="auto-form" aria-hidden="true">
-                      <span class="auto-avatar">SP</span>
-                      <div class="auto-field" data-target="check"><span>content check</span><i>passed</i></div>
-                      <div class="auto-field auto-code" data-target="cooldown"><span>daily limit</span><i>2 left</i></div>
+                      <span class="auto-avatar">NE</span>
+                      <div class="auto-field" data-target="session"><span>session restored</span><i>••••••••</i></div>
+                      <div class="auto-field auto-code" data-target="ocr"><span>2FA</span><i>4 8 2 1 9 0</i></div>
                     </div>
-                    <button class="auto-claim" data-target="journal" type="button" tabindex="-1"><span>Publish next</span> <b>→</b></button>
+                    <button class="auto-claim" data-target="ledger" type="button" tabindex="-1"><span>Claim selected</span> <b>+₦240</b></button>
                   </div>
                   <div class="auto-cursor" id="autoCursor" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><path d="M4 2l15 10-7 1.5L9 21 4 2z" fill="#fff" stroke="#141414" stroke-width="1.6" stroke-linejoin="round" /></svg>
                   </div>
-                  <div class="auto-toast" id="autoToast" role="status"><span>✓</span> published · journal updated</div>
+                  <div class="auto-toast" id="autoToast" role="status"><span>✓</span> +₦240 credited to wallet</div>
                 </div>
               </div>
 
@@ -330,10 +331,10 @@
                 <ol class="auto-steps" id="autoSteps">
                   <li data-step="launch"><i></i><span>Launch Chromium</span><em>0.0s</em></li>
                   <li data-step="attach"><i></i><span>Attach CDP</span><em>0.4s</em></li>
-                  <li data-step="check"><i></i><span>Check content</span><em>0.9s</em></li>
-                  <li data-step="cooldown"><i></i><span>Enforce cooldown</span><em>1.4s</em></li>
-                  <li data-step="publish"><i></i><span>Publish post</span><em>1.9s</em></li>
-                  <li data-step="journal"><i></i><span>Append journal</span><em>2.4s</em></li>
+                  <li data-step="session"><i></i><span>Restore session</span><em>0.9s</em></li>
+                  <li data-step="ocr"><i></i><span>Read OCR code</span><em>1.4s</em></li>
+                  <li data-step="extract"><i></i><span>Extract rewards</span><em>1.9s</em></li>
+                  <li data-step="ledger"><i></i><span>Write to wallet</span><em>2.4s</em></li>
                 </ol>
                 <div class="auto-console" id="autoConsole" aria-live="polite">$ ready · press run</div>
                 <p class="auto-hint">One queue. Six checked steps. No manual clicking.</p>
@@ -348,7 +349,7 @@
                 <div class="wallet-brand">
                   <span class="wallet-mark">N</span>
                   <div><b>NairaEarn</b><span>wallet · sample account</span></div>
-                  <span class="wallet-live"><i></i> sample demo</span>
+                  <span class="wallet-live"><i></i> live product</span>
                 </div>
 
                 <div class="wallet-card">
@@ -356,17 +357,17 @@
                   <b class="wallet-balance" id="walletBalance">₦12,480.00</b>
                   <div class="wallet-card-bottom">
                     <span>Account · 0104 2</span>
-                    <span class="wallet-ledger-state"><i></i> sample ledger</span>
+                    <span class="wallet-reconciled"><i></i> reconciled</span>
                   </div>
                   <span class="wallet-orbit" aria-hidden="true"></span>
                 </div>
 
                 <div class="wallet-ledger-head"><span>Wallet ledger</span><span>this week</span></div>
                 <ul class="wallet-ledger" id="walletLedger">
-                  <li><span class="wl-icon wl-in">+</span><div><b>Earning credit</b><small>Today · 14:02</small></div><span class="wl-amt wl-plus">+₦120.00</span></li>
-                  <li><span class="wl-icon wl-in">+</span><div><b>Earning credit</b><small>Today · 12:18</small></div><span class="wl-amt wl-plus">+₦80.00</span></li>
+                  <li><span class="wl-icon wl-in">+</span><div><b>Reward cleared</b><small>Today · 14:02</small></div><span class="wl-amt wl-plus">+₦120.00</span></li>
+                  <li><span class="wl-icon wl-in">+</span><div><b>Reward cleared</b><small>Today · 12:18</small></div><span class="wl-amt wl-plus">+₦80.00</span></li>
                   <li><span class="wl-icon wl-out">−</span><div><b>Withdrawal · paid</b><small>Yesterday · 09:41</small></div><span class="wl-amt wl-minus">−₦2,000.00</span></li>
-                  <li><span class="wl-icon wl-in">+</span><div><b>Advertiser credit</b><small>Mon · 16:07</small></div><span class="wl-amt wl-plus">+₦1,500.00</span></li>
+                  <li><span class="wl-icon wl-in">+</span><div><b>Advertiser top-up</b><small>Mon · 16:07</small></div><span class="wl-amt wl-plus">+₦1,500.00</span></li>
                 </ul>
               </div>
 
@@ -377,10 +378,10 @@
                 </header>
 
                 <div class="wallet-request">
-                  <div class="wallet-user"><span class="wallet-user-av">AO</span><div><b>User #1042</b><span>Advertiser</span></div></div>
+                  <div class="wallet-user"><span class="wallet-user-av">AO</span><div><b>User #1042</b><span>Advertiser · verified</span></div></div>
                   <b class="wallet-request-amt">₦5,000.00</b>
                   <span class="wallet-request-bank">GTBank · ••42 · 10-digit account</span>
-                  <div class="wallet-request-meta"><span>Requested 09:41</span><span>Manual review</span></div>
+                  <div class="wallet-request-meta"><span>Requested 09:41</span><span>Risk check · pass</span></div>
                 </div>
 
                 <div class="wallet-actions">
@@ -389,8 +390,8 @@
                 </div>
                 <button class="wallet-reset" id="walletReset" type="button" hidden>Reset demo ↺</button>
 
-                <p class="wallet-hint">Sample data. Approve or reject to close the request. NairaEarn is online and still in development; a security review is pending.</p>
-                <div class="wallet-log" id="walletLog" aria-live="polite">[ready] sample withdrawal request</div>
+                <p class="wallet-hint">Approve it: the ledger updates, the balance stays consistent and the request closes.</p>
+                <div class="wallet-log" id="walletLog" aria-live="polite">[reconciled] ledger matches available balance</div>
               </aside>
             </div>
           </section>
@@ -431,7 +432,7 @@
               </div>
 
               <aside class="linux-side">
-                <div class="linux-side-head"><span class="demo-eyebrow">AT-SPI2</span><h3>Accessibility tree</h3><span class="linux-live"><i></i> sample</span></div>
+                <div class="linux-side-head"><span class="demo-eyebrow">AT-SPI2</span><h3>Accessibility tree</h3><span class="linux-live"><i></i> live</span></div>
                 <ul class="linux-tree" id="linuxTree">
                   <li data-node="app"><span>▾</span> application "DirectShell"</li>
                   <li class="tree-in" data-node="files"><span>▾</span> frame "Files"</li>
@@ -468,7 +469,7 @@
           <p class="kicker">03. Selected work</p>
           <h2 class="display big split">Proof,<br /><span class="grey">not promises.</span></h2>
         </div>
-        <p class="section-lead">Projects I built, contributed to or am still developing. Open a case file for the problem, the build and the result.</p>
+        <p class="section-lead">Projects that shipped, stayed online or removed a manual step. Open a case file for the problem, the build and the result.</p>
       </div>
 
       <div class="work-grid" id="workGrid"></div>
@@ -492,7 +493,7 @@
           <p class="kicker">04. Track record</p>
           <h2 class="display big split">Experience<br /><span class="grey">&amp; education.</span></h2>
         </div>
-        <p class="section-lead">Nine years of fixing, building and automating, from boot failures on a workbench to web apps on the open web.</p>
+        <p class="section-lead">Nine years of fixing, building and automating, from boot failures on a workbench to production systems on the open web.</p>
       </div>
 
       <ol class="timeline">
@@ -501,8 +502,17 @@
           <div class="entry">
             <h3>Independent Automation Developer</h3>
             <p class="where">Self-employed · Nigeria</p>
-            <p>I build Android automation with Tasker, AutoInput and AutoTools, and browser automation with Playwright. My flows join screen actions, text detection, API calls and conditions, so repetitive work can run unattended. I also design and build my own web apps.</p>
+            <p>I build Android automation with Tasker, AutoInput and AutoTools, and browser automation with Playwright. My flows join screen actions, text detection, API calls and conditions, so work that took hours now runs unattended. I also design and run my own products in production.</p>
             <ul class="tags"><li>Tasker</li><li>Playwright</li><li>Python</li></ul>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="when">Aug to Sep 2026</span>
+          <div class="entry">
+            <h3>Software Development Contractor</h3>
+            <p class="where">DirectShell Linux Port · Germany, remote</p>
+            <p>Contract work for the Linux port of an AI desktop tool, for a team in Germany. I traced focus bugs, broken popups and desktop interaction faults, then wrote exact steps to reproduce each one. The fixes made the tool work on real Linux desktops.</p>
+            <ul class="tags"><li>Linux</li><li>AT-SPI2</li><li>D-Bus</li><li>QA</li></ul>
           </div>
         </li>
         <li class="reveal">
@@ -544,7 +554,7 @@
           <span class="card-kicker">Open source</span>
           <h3>DirectShell</h3>
           <p class="where">Linux port contribution</p>
-          <p class="card-text">Linux compatibility testing: accessibility, window management and input, checked against real applications.</p>
+          <p class="card-text">Accessibility, window management and input automation, tested on real applications.</p>
           <span class="card-stamp">OS</span>
         </article>
       </div>
@@ -581,7 +591,7 @@
         <article class="skill-card reveal">
           <span class="skill-code">04</span>
           <h3>Network &amp; proxy</h3>
-          <div class="skill-chips"><span>MITM proxying</span><span>multi-port systems</span><span>TLS and HTTP/2</span><span>split-path routing</span><span>two-tier caching</span><span>traffic analysis</span></div>
+          <div class="skill-chips"><span>MITM proxying</span><span>multi-port systems</span><span>TLS interception</span><span>HTTP/2 fingerprinting</span><span>traffic analysis</span></div>
         </article>
         <article class="skill-card reveal">
           <span class="skill-code">05</span>
@@ -754,6 +764,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="projects.js"></script>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

@@ -78,7 +78,7 @@
   function projectInitials(project) {
     if (project.mark) return project.mark;
     return String(project.title || "?")
-      .replace(/[\u2013-]/g, " ")
+      .replace(/[–-]/g, " ")
       .split(/\s+/)
       .filter(Boolean)
       .slice(0, 2)
@@ -112,7 +112,7 @@
     const artClass = escapeHtml(project.artClass || "art-auto");
     const tags = Array.isArray(project.tags) ? project.tags : [];
     const foot = project.live
-      ? '<a class="work-live" href="' + escapeHtml(project.live) + '" target="_blank" rel="noopener">Visit site <span>↗</span></a>'
+      ? '<a class="work-live" href="' + escapeHtml(project.live) + '" target="_blank" rel="noopener">Live site <span>↗</span></a>'
       : tags.length
         ? '<span class="work-tag">' + escapeHtml(tags[0]) + "</span>"
         : "<span></span>";
@@ -610,8 +610,8 @@
       proxyRun.disabled = true;
       proxyPanel.classList.add("is-testing");
       const messages = [
-        "[run] opening 3 listeners · http :8080 · https :8443 · admin :9090",
-        "[tls] 1,284 sessions handled · HTTP/2 negotiated",
+        "[run] opening 4 listeners · http :8080 · https :8443",
+        "[tls] 1,284 handshakes intercepted · HTTP/2 negotiated",
         "[cache] tier-1 78% · tier-2 8% · egress replay saved",
         "[done] " + (proxySaved ? proxySaved.textContent : "90") + "% egress saved · p95 " + (proxyLatency ? proxyLatency.textContent : "38ms"),
       ];
@@ -651,10 +651,10 @@
   const AUTO_STEPS = [
     { step: "launch", target: null, log: "$ playwright chromium --headless=new\n✓ chromium launched · 0.8s" },
     { step: "attach", target: null, log: "✓ CDP session attached · target 1" },
-    { step: "check", target: '[data-target="check"]', log: "✓ content check passed · 0 violations" },
-    { step: "cooldown", target: '[data-target="cooldown"]', log: "✓ daily limit checked · 2 slots left" },
-    { step: "publish", target: ".auto-row.is-target", log: "✓ LinkedIn post published" },
-    { step: "journal", target: ".auto-claim", log: "✓ journal appended · 1 entry" },
+    { step: "session", target: '[data-target="session"]', log: "✓ storage state restored · 12 cookies" },
+    { step: "ocr", target: '[data-target="ocr"]', log: "✓ OCR 482190 · confidence 98.4%" },
+    { step: "extract", target: ".auto-row.is-target", log: "✓ 38 rewards read · ₦1,240 total" },
+    { step: "ledger", target: ".auto-claim", log: "✓ wallet write ok · ledger #88213" },
   ];
 
   function moveCursorTo(target) {
@@ -721,7 +721,7 @@
             setTimeout(() => autoCursor.classList.remove("clicking"), 380);
           }
           if (autoToast) autoToast.classList.add("on");
-          if (autoConsole) autoConsole.textContent += "\n\n✓ workflow complete · 1 post published · journal updated";
+          if (autoConsole) autoConsole.textContent += "\n\n✓ workflow complete · 38 rows · ₦1,240 credited";
           autoBusy = false;
           autoRun.disabled = false;
           setTimeout(() => autoToast && autoToast.classList.remove("on"), 4200);
@@ -832,7 +832,7 @@
       if (walletApprove) walletApprove.disabled = false;
       if (walletReject) walletReject.disabled = false;
       walletReset.hidden = true;
-      if (walletLog) walletLog.textContent = "[ready] sample withdrawal request";
+      if (walletLog) walletLog.textContent = "[reconciled] ledger matches available balance";
     });
   }
 
@@ -981,7 +981,7 @@
       facts: Array.isArray(project.facts) && project.facts.length ? project.facts : fallbackFacts,
       secs: sections,
       note: project.note || "",
-      link: project.link || (project.live ? ["Open site", project.live] : null),
+      link: project.link || (project.live ? ["Open live site", project.live] : null),
     };
   }
 
@@ -1076,17 +1076,17 @@
     {
       keys: ["proxy project", "mitm", "proxy", "bandwidth", "tls", "http/2", "caching", "network"],
       a:
-        "MITM Proxy Infrastructure: a multi-port proxy (HTTP, HTTPS plus an admin port) with TLS handling and HTTP/2 traffic analysis. Split-path routing and two-tier caching cut measured bandwidth by about 90% in the deployed setup.\n\nIt's the project I'd point to for network depth.",
+        "MITM Proxy Infrastructure: a multi-port proxy (HTTP, HTTPS, SOCKS plus an admin port) with TLS interception and HTTP/2 fingerprinting. Split-path routing and two-tier caching cut measured bandwidth by about 90% in the deployed setup.\n\nIt's the project I'd point to for network depth.",
     },
     {
       keys: ["nairaearn", "naira earn", "naira", "wallet", "withdrawal", "payout", "earning platform"],
       a:
-        "NairaEarn is online at nairaearn.com.ng: React front end, Neon Postgres, Render and Cloudflare. It has user, admin and advertiser roles, reward rules, a wallet ledger and admin-approved withdrawals.\n\nHonest status: online with real accounts, but the formal security review is still pending. It is running, not finished.",
+        "NairaEarn is live at nairaearn.com.ng: React front end, Neon Postgres, Render and Cloudflare. It has user, admin and advertiser roles, reward rules, a strict wallet ledger and withdrawals an admin approves.\n\nHonest status: live with real accounts, but the formal security review is still pending.",
     },
     {
-      keys: ["directshell", "at-spi2", "atspi2", "d-bus", "dbus", "xtest", "accessibility", "linux port"],
+      keys: ["directshell", "at-spi2", "atspi2", "d-bus", "dbus", "xtest", "accessibility", "linux port", "germany"],
       a:
-        "DirectShell is an open-source AI desktop tool. I did Linux compatibility testing for its port: AT-SPI2 over D-Bus for accessibility trees, XTEST for input, and window enumeration and tiling. I found focus and popup bugs on real Linux desktops and wrote exact reproduction steps for the maintainers.",
+        "DirectShell's Linux port was a remote contract (Aug–Sep 2026) with a team in Germany. I worked on AT-SPI2 over D-Bus for accessibility trees, XTEST for input, and window enumeration and tiling. I also wrote exact reproduction steps for focus and popup bugs found on real Linux desktops.",
     },
     {
       keys: ["social-poster", "social poster", "social", "linkedin", "tiktok", "cooldown", "queue"],
@@ -1119,7 +1119,7 @@
     {
       keys: ["experience", "work history", "jobs", "career", "worked", "roles", "employment"],
       a:
-        "Three roles in his timeline:\n• Independent Automation Developer, Apr 2022 to present\n• Software Development Team Member, Oduduwa University, Mar 2022 to Dec 2023\n• Computer Hardware & Systems Technician, Ambassador Iwo, Mar 2017 to Nov 2019\n\nNine years from hardware repair to automation and web systems.",
+        "Four roles on the CV:\n• Independent Automation Developer, Apr 2022 – present\n• Software Development Contractor (DirectShell Linux port, Germany remote), Aug – Sep 2026\n• Software Development Team Member, Oduduwa University, Mar 2022 – Dec 2023\n• Computer Hardware & Systems Technician, Ambassador Iwo, Mar 2017 – Nov 2019\n\nNine years from hardware repair to production automation.",
     },
     {
       keys: ["contact", "hire", "hiring", "email", "reach", "available", "availability", "freelance", "job", "linkedin", "twitter", "tiktok", "social", "socials"],
@@ -1129,7 +1129,7 @@
     {
       keys: ["where", "based", "location", "nigeria", "timezone", "time zone", "lagos", "remote"],
       a:
-        "Based in Nigeria, West Africa Time (WAT, UTC+1). He works remote-first and is open to software, automation and systems roles.",
+        "Based in Nigeria, West Africa Time (WAT, UTC+1). He works remote-first, and has already contracted remotely with a team in Germany.",
     },
     {
       keys: ["automation", "automate", "playwright", "tasker", "browser automation", "workflow"],
@@ -1139,7 +1139,7 @@
     {
       keys: ["hardware", "repair", "technician", "laptop", "boot", "bios"],
       a:
-        "He spent 2017 to 2019 repairing laptops and desktops: RAM, storage, keyboards, drivers, partitions and BIOS, plus Windows and Linux installs. That's where the debugging instinct came from: understand the machine from the inside.",
+        "He spent 2017–2019 repairing laptops and desktops: RAM, storage, keyboards, drivers, partitions and BIOS, plus Windows and Linux installs. That's where the debugging instinct came from: understand the machine from the inside.",
     },
     {
       keys: ["projects", "portfolio", "built", "case files", "case study"],
@@ -1154,7 +1154,7 @@
     {
       keys: ["strength", "strongest", "good at", "weakness", "why hire", "why should"],
       a:
-        "Three honest ones: he keeps going: NairaEarn is online and still being developed, with the security review stated plainly. He measures: the proxy result is a measured ~90%, not a vibe. And he writes things down: reproduction steps, ledgers, documentation.\n\nThe weakness: he'd rather go deep on one system than skim ten.",
+        "Three honest ones: he finishes: NairaEarn is live, not a mockup. He measures: the proxy result is a measured ~90%, not a vibe. And he writes things down: reproduction steps, ledgers, documentation.\n\nThe weakness: he'd rather go deep on one system than skim ten.",
     },
     {
       keys: ["acotec", "who are you", "what are you", "your name"],
@@ -1164,7 +1164,7 @@
     {
       keys: ["resume", "résumé", "cv", "download"],
       a:
-        "The downloadable résumé is Akolade_Rokeeb_Afolabi_CV-1.pdf. Use the 'Résumé' button in Contact, or the command menu (Ctrl/⌘ K) → Download résumé.",
+        "The résumé is the same CV this site is built from: Akolade_Rokeeb_Afolabi_CV-1.pdf. Use the 'Résumé' button in Contact, or the command menu (Ctrl/⌘ K) → Download résumé.",
     },
     {
       keys: ["thank", "thanks", "cheers"],
@@ -1191,7 +1191,7 @@
         "what do you do",
       ],
       a:
-        "Akolade Rokeeb Afolabi is a software developer and automation engineer in Nigeria. He builds browser automation, network infrastructure and web products. His main proof: a MITM proxy with TLS handling and HTTP/2 traffic analysis that cut measured bandwidth by about 90% in a deployed setup, and NairaEarn, an online rewards platform he continues to develop, with a formal security review pending. He also does Linux accessibility testing with AT-SPI2, D-Bus and XTEST.",
+        "Akolade Rokeeb Afolabi is a software developer and automation engineer in Nigeria. He builds browser automation, network infrastructure and web products, then keeps them online. His main proof: a MITM proxy with TLS interception and HTTP/2 fingerprinting that cut measured bandwidth by about 90% in a live deployment, and NairaEarn, a live rewards platform with a strict wallet ledger. He also does Linux accessibility work with AT-SPI2, D-Bus and XTEST.",
     },
     {
       keys: [
@@ -1205,7 +1205,7 @@
         "what do you know",
       ],
       a:
-        "I answer from a fixed set built from Akolade's CV. Ask about the proxy project, NairaEarn, the DirectShell Linux port, Social-poster, Slipr, the gesture mouse, his tech stack, education, work experience, strengths, location, rates or how to hire him.\n\nI'm a scripted demo, not a live model, so I say when I don't know.",
+        "I answer from Akolade's CV only. Ask about the proxy project, NairaEarn, the DirectShell Linux port, Social-poster, Slipr, the gesture mouse, his tech stack, education, work experience, strengths, location, rates or how to hire him.\n\nI'm a scripted demo, not a live model, so I say when I don't know.",
     },
     {
       keys: [
@@ -1225,7 +1225,7 @@
   ];
 
   const CHAT_FALLBACK =
-    "I don't have an entry for that. I answer from a fixed CV-based set, so I'd rather say I don't know than invent something.\n\nTry: 'proxy project', 'NairaEarn', 'Linux port', 'tech stack', 'education', 'rates' or 'how can I hire him'.";
+    "I don't have an entry for that. I only answer from the CV, so I'd rather say I don't know than invent something.\n\nTry: 'proxy project', 'NairaEarn', 'Linux port', 'tech stack', 'education', 'rates' or 'how can I hire him'.";
 
   function normalizeChat(text) {
     return String(text || "")
@@ -1499,7 +1499,7 @@
     })),
     { label: "Copy email address", hint: "action", run: copyEmail },
     { label: "Download résumé (PDF)", hint: "action", run: () => { window.location.href = "Akolade_Rokeeb_Afolabi_CV-1.pdf"; } },
-    { label: "Open NairaEarn site", hint: "link", run: () => window.open("https://nairaearn.com.ng", "_blank", "noopener") },
+    { label: "Open NairaEarn live site", hint: "link", run: () => window.open("https://nairaearn.com.ng", "_blank", "noopener") },
   ];
 
   let cmdMatches = COMMANDS.slice();

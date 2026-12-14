@@ -1122,8 +1122,8 @@ html.js body.loaded .scroll-cue { opacity: 1; transform: none; transition-delay:
   font-variant-numeric: tabular-nums;
 }
 .wallet-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 500 8px/1.2 var(--mono); color: #8d90a0; }
-.wallet-ledger-state { display: inline-flex; align-items: center; gap: 4px; color: #9dcf3e; }
-.wallet-ledger-state i { width: 4px; height: 4px; border-radius: 50%; background: var(--lime); }
+.wallet-reconciled { display: inline-flex; align-items: center; gap: 4px; color: #9dcf3e; }
+.wallet-reconciled i { width: 4px; height: 4px; border-radius: 50%; background: var(--lime); }
 .wallet-orbit {
   position: absolute; right: -50px; top: -60px; width: 180px; height: 180px;
   border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 50%;

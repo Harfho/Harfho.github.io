@@ -71,7 +71,7 @@
       <rect class="wa-dark-card" x="36" y="46" width="226" height="118" rx="16" transform="rotate(-3 36 46)" />
       <text class="wa-card-label" x="58" y="78">AVAILABLE</text>
       <text class="wa-card-balance" x="56" y="116">₦12,480</text>
-      <text class="wa-card-sub" x="58" y="138">wallet · ledger reconciled</text>
+      <text class="wa-card-sub" x="58" y="138">wallet · ledger sample</text>
       <circle class="wa-lime-dot" cx="236" cy="72" r="8" />
       <rect class="wa-lime-pill" x="196" y="132" width="54" height="18" rx="9" />
       <text class="wa-lime-text" x="223" y="144" text-anchor="middle">PAID</text>
@@ -130,7 +130,7 @@
       category: "Network engineering",
       status: "In production",
       blurb:
-        "A multi-port proxy with TLS interception and HTTP/2 fingerprinting. A gateway layer, split-path routing and two-tier caching made it fast enough to cut measured bandwidth by about 90%.",
+        "A multi-port proxy with TLS handling and HTTP/2 traffic analysis. A gateway layer, split-path routing and two-tier caching cut measured bandwidth by about 90%.",
       tags: ["~90% less bandwidth"],
       art: ART.proxy,
       artClass: "art-proxy",
@@ -138,7 +138,7 @@
       caseHero: "case-proxy",
       mark: "TLS",
       lede:
-        "A multi-port proxy stack that intercepts TLS, fingerprints HTTP/2 clients and routes traffic through caching layers. In its deployed setup it cut measured bandwidth by about 90%.",
+        "A multi-port proxy stack that handles TLS and HTTP/2 traffic, then routes it through caching layers. In its deployed setup it cut measured bandwidth by about 90%.",
       facts: [
         ["Role", "Design & build"],
         ["Focus", "Proxy · TLS · caching"],
@@ -152,15 +152,15 @@
         {
           h: "What I built",
           list: [
-            "HTTP, HTTPS and SOCKS listeners plus an admin port, running from one host.",
-            "TLS interception with HTTP/2 fingerprinting so upstream servers see a consistent client.",
+            "HTTP and HTTPS listeners plus an admin port, running from one host.",
+            "A TLS-aware gateway with HTTP/2 traffic analysis for protocol-level debugging.",
             "A gateway layer with split-path routing and two-tier caching for repeated traffic.",
             "Traffic analysis to watch p95 latency and cache behaviour while tuning.",
           ],
         },
         {
           h: "The result",
-          p: "Measured bandwidth in the deployed setup fell by about 90%. Replayed responses also cut repeated upstream requests, which is what kept p95 latency low as traffic grew.",
+          p: "Measured bandwidth in the deployed setup fell by about 90%. Two-tier caching and split-path routing carried repeated traffic instead of sending it upstream again.",
         },
       ],
       note: "The ~90% figure is a measured result from this deployment, not a benchmark for every network.",
@@ -168,41 +168,41 @@
 
     {
       id: "directshell",
-      title: "DirectShell Linux Port",
+      title: "DirectShell Linux Testing",
       category: "Open source",
       status: "2026",
       blurb:
-        "Ported a UI-automation tool to Linux with AT-SPI2 over D-Bus and XTEST input. It lists and snaps windows, reads accessibility trees, clicks, types and scrolls inside real apps.",
+        "Linux compatibility testing for an open-source UI-automation tool: AT-SPI2 over D-Bus and XTEST input, checked against real applications.",
       tags: ["AT-SPI2 · D-Bus"],
       art: ART.shell,
       artClass: "art-shell",
-      caseKicker: "Contract work · Germany, remote",
+      caseKicker: "Open source · Linux testing",
       caseHero: "case-shellc",
       mark: "OS",
       lede:
-        "Contract work on the Linux port of an AI desktop tool: accessibility, window management and synthetic input, tested against real Linux applications.",
+        "Open-source compatibility testing for the Linux port of an AI desktop tool: accessibility, window management and synthetic input, checked against real Linux applications.",
       facts: [
-        ["When", "Aug to Sep 2026"],
+        ["Mode", "Open-source testing"],
         ["Stack", "AT-SPI2 · D-Bus · XTEST"],
-        ["Mode", "Remote contract"],
+        ["Focus", "Linux compatibility"],
       ],
       sections: [
         {
           h: "The problem",
-          p: "The tool worked on other platforms but misbehaved on Linux desktops: focus landed on the wrong window, popups broke, and synthetic input did not always arrive.",
+          p: "The tool's Linux port misbehaved on real desktops: focus landed on the wrong window, popups broke, and synthetic input did not always arrive.",
         },
         {
-          h: "What I built",
+          h: "What I tested",
           list: [
-            "Window enumeration and tiling through the accessibility bus.",
-            "Accessibility-tree extraction over AT-SPI2 and D-Bus so the tool can find real controls.",
-            "Clicks, typing and scrolling through XTEST inside real applications.",
-            "Exact reproduction steps for every fault, written for the team to confirm and fix.",
+            "Tested window enumeration, snapping and tiling through the accessibility bus.",
+            "Checked accessibility-tree extraction over AT-SPI2 and D-Bus so the tool can find real controls.",
+            "Tested clicks, typing and scrolling through XTEST inside real applications.",
+            "Found focus and popup bugs, then wrote exact reproduction steps for the maintainers.",
           ],
         },
         {
           h: "The result",
-          p: "The fixes made the port usable on real Linux desktops, with window, tree and input paths verified against live applications.",
+          p: "The bugs were found and documented with exact reproduction steps, with window, tree and input paths verified against real Linux applications, so the maintainers could act on them.",
         },
       ],
     },
@@ -210,23 +210,23 @@
     {
       id: "naira",
       title: "NairaEarn",
-      category: "Live product",
+      category: "Web platform",
       status: "nairaearn.com.ng",
       blurb:
-        "A live earning platform with user, admin and advertiser roles. I built the reward rules, a strict wallet ledger and the withdrawal flow admins approve. Real accounts, still online.",
+        "An online earning platform with user, admin and advertiser roles: reward rules, a wallet ledger and admin-approved withdrawals. Real accounts, still online, with a formal security review pending.",
       tags: [],
       live: "https://nairaearn.com.ng",
       art: ART.naira,
       artClass: "art-naira",
-      caseKicker: "Live product · nairaearn.com.ng",
+      caseKicker: "Web platform · nairaearn.com.ng",
       caseHero: "case-naira",
       mark: "₦",
       lede:
-        "A live earning platform with user, admin and advertiser roles. People earn rewards, see a strict wallet ledger and request withdrawals that an admin approves.",
+        "An online earning platform with user, admin and advertiser roles. People earn rewards, see a wallet ledger and request withdrawals that an admin approves.",
       facts: [
         ["Role", "Design & build"],
         ["Stack", "React · Neon Postgres · Render"],
-        ["Status", "Live"],
+        ["Status", "Online · review pending"],
       ],
       sections: [
         {
@@ -238,13 +238,13 @@
           list: [
             "React front end with user, admin and advertiser views.",
             "Reward rules and a wallet ledger where every credit and debit is a recorded entry.",
-            "A withdrawal flow: request, review, approve or decline, then reconcile.",
-            "Deployment across Render, Neon Postgres and Cloudflare, kept online since launch.",
+            "A withdrawal flow: request, review, approve or decline, with every decision recorded in the ledger.",
+            "Deployment across Render, Neon Postgres and Cloudflare.",
           ],
         },
         {
           h: "Where it stands",
-          p: "NairaEarn is live with real accounts. A formal security review is still pending and I say so plainly: it is running, not finished.",
+          p: "NairaEarn is online with real accounts. A formal security review is still pending, so I do not present it as finished.",
         },
       ],
       link: ["Open nairaearn.com.ng", "https://nairaearn.com.ng"],
@@ -286,7 +286,7 @@
         },
         {
           h: "The result",
-          p: "Publishing became one action instead of a manual circuit through three apps, with the limits enforced by the queue rather than by memory.",
+          p: "The queue turns publishing into one action instead of a manual circuit through three apps, with limits enforced by the queue rather than by memory.",
         },
       ],
     },
@@ -367,7 +367,7 @@
         },
         {
           h: "The result",
-          p: "It worked as a defended final-year project and passed. More usefully, it taught me how to take a messy real-world input and turn it into a dependable signal.",
+          p: "It worked as a defended final-year project. More usefully, it taught me how to take a messy real-world input and turn it into a dependable signal.",
         },
       ],
     },

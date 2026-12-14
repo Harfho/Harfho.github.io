@@ -1,4 +1,4 @@
-# Akolade Rokeeb Afolabi — portfolio
+# Akolade Rokeeb Afolabi: portfolio
 
 A static one-page portfolio: plain HTML, CSS and JavaScript. No build step, no framework, no dependencies except Google Fonts.
 
@@ -125,12 +125,13 @@ Opening `index.html` directly also works, because everything is a local file.
 
 ## Deploy
 
-Upload the folder to any static host — Netlify Drop, Vercel, Cloudflare Pages or GitHub Pages. There is no build command and no output directory to configure; use the repository root.
+Upload the folder to any static host: Netlify Drop, Vercel, Cloudflare Pages or GitHub Pages. There is no build command and no output directory to configure; use the repository root.
 
 ## Editing notes
 
 - Theme colours and fonts live in `:root` at the top of `styles.css`.
 - Light theme is the default. The header button saves `theme=dark` in `localStorage` and sets `data-theme="dark"` on `<html>`. Dark styles are one block at the end of `styles.css`; `.demo-frame`, `.work-art` and `.case-hero` keep their light look on purpose.
-- Keep CV facts accurate. The site intentionally states that NairaEarn’s formal security review is still pending.
+- Keep CV facts accurate. The site intentionally states that NairaEarn’s formal security review is still pending. Avoid “live product”, “reconciled” and “risk check passed” claims.
+- DirectShell is framed as open-source Linux testing, not a contract. Do not add contract dates or claim fixes without linked commits.
 - Acotec is a scripted demo, not a live model. Keep the “Scripted demo” labels in the floating chat honest.
 - The work grid is rendered by JavaScript from `projects.js`, so keep JavaScript enabled while previewing.
